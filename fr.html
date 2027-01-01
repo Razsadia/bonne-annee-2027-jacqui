@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#07152f" />
     <title>Bonne année 2027 — Famille Jacqui</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
-    <link rel="stylesheet" href="styles.css?v=20270101-blue" />
+    <script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get("theme") === "green" ? "green" : "blue";</script>
+    <link rel="stylesheet" href="styles.css?v=20270101-colors" />
   </head>
   <body>
     <canvas id="fireworks" aria-hidden="true"></canvas>
@@ -16,6 +17,10 @@
       <nav class="language-switch" aria-label="Langue">
         <a class="active" href="fr.html">FR</a>
         <a href="en.html">EN</a>
+      </nav>
+      <nav class="theme-switch" aria-label="Couleur de fond">
+        <a data-color="blue" href="fr.html?theme=blue">Option 1 · Bleu</a>
+        <a data-color="green" href="fr.html?theme=green">Option 2 · Vert</a>
       </nav>
       <button class="cover" id="openCard" type="button" aria-label="Ouvrir la carte de voeux">
         <span class="cover-kicker">Bonne année 2027 🎊🎉</span>
