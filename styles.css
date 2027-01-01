@@ -16,8 +16,10 @@ html, body {
 body {
   overflow: hidden;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  color: white;
-  background: #080a0f;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 115%, rgba(194, 154, 82, 0.14), transparent 36%),
+    linear-gradient(145deg, #f3eee2 0%, #e6dcc4 100%);
 }
 
 #fireworks {
@@ -34,9 +36,8 @@ body {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 18% 20%, rgba(176, 124, 55, 0.14), transparent 24%),
-    radial-gradient(circle at 82% 78%, rgba(83, 117, 155, 0.12), transparent 28%),
-    linear-gradient(145deg, #090b11 0%, #10151d 55%, #08090d 100%);
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.75), transparent 24%),
+    radial-gradient(circle at 82% 78%, rgba(216, 182, 106, 0.12), transparent 28%);
 }
 
 .aurora::before,
@@ -78,52 +79,62 @@ body {
   height: 42px;
   border: 1px solid rgba(216,182,106,0.24);
   border-radius: 50%;
-  color: rgba(255,255,255,0.62);
+  color: #80683e;
   font-size: 10px;
   letter-spacing: 0.08em;
   text-decoration: none;
-  background: rgba(8,10,15,0.4);
+  background: rgba(255,253,245,0.72);
   backdrop-filter: blur(8px);
 }
 
 .language-switch a.active {
   border-color: var(--gold);
-  color: var(--gold-light);
+  color: #80683e;
 }
 
 .cover {
   position: absolute;
-  width: min(480px, 86vw);
-  aspect-ratio: 4 / 5;
-  border: 1px solid rgba(216, 182, 106, 0.42);
-  border-radius: 2px;
+  width: min(520px, 84vw);
+  aspect-ratio: 1.52;
+  border: 0;
+  border-radius: 5px;
   cursor: pointer;
   overflow: hidden;
-  color: white;
+  color: var(--ink);
   background:
-    linear-gradient(135deg, rgba(216,182,106,0.07), transparent 34%),
-    linear-gradient(145deg, #171b21 0%, #0b0d12 100%);
-  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.5);
+    linear-gradient(135deg, rgba(255,255,255,0.38), transparent 38%),
+    linear-gradient(145deg, #fdfbf4 0%, #dfc98f 100%);
+  box-shadow: 0 28px 60px rgba(101, 76, 38, 0.22);
   transition: opacity 0.55s ease, transform 0.9s cubic-bezier(.16,.85,.25,1);
 }
 
 .cover::before {
   content: "";
   position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(216, 182, 106, 0.22);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  clip-path: polygon(0 100%, 0 0, 50% 100%, 100% 0, 100% 100%);
+  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(168,126,58,0.08));
+  border-top: 1px solid rgba(137, 101, 45, 0.12);
 }
 
 .cover::after {
   content: "";
   position: absolute;
-  width: 140%;
-  height: 1px;
-  left: -20%;
-  top: 52%;
-  transform: rotate(-34deg);
-  background: linear-gradient(90deg, transparent, rgba(216,182,106,0.22), transparent);
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 68%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(160deg, #fffdf5 0%, #dfc99a 100%);
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 5px 4px rgba(126, 91, 43, 0.12));
+  transition: transform 0.8s cubic-bezier(.16,.85,.25,1);
 }
+
+.cover:not(.hidden):hover::after { transform: rotateX(12deg); }
 
 .cover.hidden {
   opacity: 0;
@@ -133,20 +144,22 @@ body {
 
 .cover-kicker {
   position: absolute;
+  z-index: 6;
   left: 0;
   right: 0;
-  top: 17%;
+  top: 18%;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 13px;
+  font-size: 11px;
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: #96733e;
 }
 
 .cover-year {
   position: absolute;
+  z-index: 5;
   left: 50%;
-  top: 48%;
+  top: 54%;
   display: flex;
   align-items: baseline;
   transform: translate(-50%, -50%);
@@ -155,29 +168,22 @@ body {
 }
 
 .cover-year b {
-  font-size: clamp(90px, 21vw, 150px);
+  font-size: clamp(54px, 12vw, 92px);
   font-weight: 400;
-  color: #f3eee2;
+  color: #4a4233;
   letter-spacing: -0.12em;
 }
 
 .cover-year i {
-  font-size: clamp(90px, 21vw, 150px);
+  font-size: clamp(54px, 12vw, 92px);
   font-weight: 400;
   font-style: italic;
-  color: var(--gold);
+  color: #ad8545;
   letter-spacing: -0.12em;
 }
 
 .cover-ring {
-  position: absolute;
-  left: 50%;
-  top: 48%;
-  width: 58%;
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%) rotate(-12deg);
-  border: 1px solid rgba(216, 182, 106, 0.38);
-  border-radius: 50%;
+  display: none;
 }
 
 .cover-star {
@@ -197,14 +203,15 @@ body {
 
 .cover-action {
   position: absolute;
+  z-index: 8;
   left: 50%;
-  bottom: 11%;
+  bottom: 5%;
   display: flex;
   align-items: center;
   gap: 16px;
   transform: translateX(-50%);
   white-space: nowrap;
-  color: rgba(255,255,255,0.78);
+  color: #72552e;
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -259,8 +266,8 @@ body {
   bottom: 0;
   width: 42%;
   background:
-    radial-gradient(circle at 62% 70%, rgba(216,182,106,0.16), transparent 20%),
-    linear-gradient(145deg, #1b2028 0%, #090b10 100%);
+    radial-gradient(circle at 62% 70%, rgba(255,255,255,0.72), transparent 22%),
+    linear-gradient(145deg, #eee4cf 0%, #d9c18b 100%);
 }
 
 .greeting-card::after {
