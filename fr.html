@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07152f" />
+    <title>Bonne année 2027 — Famille Jacqui</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <main class="card-stage">
+      <nav class="language-switch" aria-label="Langue">
+        <a class="active" href="fr.html">FR</a>
+        <a href="en.html">EN</a>
+      </nav>
+      <button class="cover" id="openCard" type="button" aria-label="Ouvrir la carte de voeux">
+        <span class="cover-kicker">Les voeux</span>
+        <span class="cover-year"><b>20</b><i>27</i></span>
+        <span class="cover-star star-one">✦</span>
+        <span class="cover-star star-two">✧</span>
+        <span class="cover-star star-three">✦</span>
+        <span class="cover-ring"></span>
+        <span class="cover-action">
+          <span>Découvrir nos voeux</span>
+          <b>→</b>
+        </span>
+      </button>
+
+      <article class="greeting-card" id="greetingCard" aria-hidden="true">
+        <div class="card-shine" aria-hidden="true"></div>
+
+        <div class="card-copy">
+          <p class="eyebrow">Toute notre affection</p>
+          <h1>Bonne <span>année</span><strong>2027</strong></h1>
+
+          <div class="wish">
+            <p>
+              Nous vous souhaitons <em>santé</em>, <em>bonheur</em>, <em>amour</em>
+              et <em>réussite</em> pour l’année à venir.
+            </p>
+            <p>
+              Que 2027 vous apporte de nouvelles opportunités, des rêves réalisés,
+              des instants précieux et mille raisons de sourire.
+            </p>
+            <p>
+              À notre famille, nos amis, nos proches et nos collègues, une année
+              merveilleuse, pleine de joie, de paix et de belles surprises !
+            </p>
+          </div>
+
+          <div class="signature">
+            <span>Avec tout notre amour</span>
+            <strong>La Famille Jacqui <i>♥</i></strong>
+          </div>
+        </div>
+
+        <div class="toast" aria-hidden="true">
+          <div class="glass glass-left">
+            <span class="rim"></span><span class="champagne"></span>
+            <span class="stem"></span><span class="foot"></span>
+            <span class="bubble b1"></span><span class="bubble b2"></span>
+            <span class="bubble b3"></span>
+          </div>
+          <span class="toast-flash">✦</span>
+          <div class="glass glass-right">
+            <span class="rim"></span><span class="champagne"></span>
+            <span class="stem"></span><span class="foot"></span>
+            <span class="bubble b1"></span><span class="bubble b2"></span>
+            <span class="bubble b3"></span>
+          </div>
+        </div>
+
+        <button class="close-card" id="closeCard" type="button" aria-label="Refermer la carte">×</button>
+      </article>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
