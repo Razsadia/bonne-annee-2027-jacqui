@@ -16,10 +16,10 @@ html, body {
 body {
   overflow: hidden;
   font-family: "Trebuchet MS", "Segoe UI", sans-serif;
-  color: var(--ink);
+  color: white;
   background:
-    radial-gradient(circle at 50% 115%, rgba(194, 154, 82, 0.14), transparent 36%),
-    linear-gradient(145deg, #f3eee2 0%, #e6dcc4 100%);
+    radial-gradient(circle at 50% 115%, rgba(74, 123, 176, 0.38), transparent 38%),
+    linear-gradient(145deg, #07142d 0%, #0d2447 58%, #09182f 100%);
 }
 
 #fireworks {
@@ -36,8 +36,8 @@ body {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.75), transparent 24%),
-    radial-gradient(circle at 82% 78%, rgba(216, 182, 106, 0.12), transparent 28%);
+    radial-gradient(circle at 18% 20%, rgba(216, 182, 106, 0.11), transparent 24%),
+    radial-gradient(circle at 82% 78%, rgba(112, 155, 202, 0.12), transparent 28%);
 }
 
 .aurora::before,
