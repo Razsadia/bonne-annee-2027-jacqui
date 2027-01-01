@@ -29,7 +29,7 @@ let height = 0;
 let particles = [];
 
 function confettiBurst(count = 180) {
-  const colors = ["#dfba6a", "#f6df9a", "#ffffff", "#c8dcff", "#bd6d69", "#84b59f"];
+  const colors = ["#dfba6a", "#f6df9a", "#ffffff", "#c8dcff", "#bd6d69"];
   for (let i = 0; i < count; i += 1) {
     particles.push({
       x: width * (0.42 + Math.random() * 0.16),
