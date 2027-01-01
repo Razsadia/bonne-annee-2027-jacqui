@@ -2,20 +2,6 @@ const openCardButton = document.getElementById("openCard");
 const greetingCard = document.getElementById("greetingCard");
 const closeCardButton = document.getElementById("closeCard");
 
-document.querySelectorAll(".theme-switch a").forEach((link) => {
-  const theme = document.documentElement.dataset.theme;
-  link.classList.toggle("active", link.dataset.color === theme);
-});
-
-document.querySelectorAll(".language-switch a").forEach((link) => {
-  const theme = new URLSearchParams(window.location.search).get("theme");
-  if (theme === "green") {
-    const url = new URL(link.href);
-    url.searchParams.set("theme", "green");
-    link.href = url.toString();
-  }
-});
-
 openCardButton.addEventListener("click", () => {
   burst(window.innerWidth / 2, window.innerHeight / 2, 90);
   confettiBurst(220);

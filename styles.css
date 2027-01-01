@@ -91,31 +91,6 @@ body {
   color: var(--gold-light);
 }
 
-.theme-switch {
-  position: fixed;
-  z-index: 20;
-  left: 28px;
-  top: 24px;
-  display: flex;
-  gap: 8px;
-}
-
-.theme-switch a {
-  padding: 11px 14px;
-  border: 1px solid rgba(216,182,106,0.35);
-  border-radius: 22px;
-  color: rgba(255,255,255,0.78);
-  background: rgba(7,20,45,0.72);
-  backdrop-filter: blur(8px);
-  font-size: 11px;
-  text-decoration: none;
-}
-
-.theme-switch a.active {
-  border-color: var(--gold);
-  color: var(--gold-light);
-}
-
 .cover {
   position: absolute;
   width: min(520px, 84vw);
@@ -652,59 +627,7 @@ h1 strong {
   }
 }
 
-:root[data-theme="green"] body {
-  background:
-    radial-gradient(circle at 50% 115%, rgba(89, 144, 108, 0.36), transparent 38%),
-    linear-gradient(145deg, #09251d 0%, #123c30 58%, #0a291f 100%);
-}
-
-:root[data-theme="green"] .aurora {
-  background:
-    radial-gradient(circle at 18% 20%, rgba(216, 182, 106, 0.11), transparent 24%),
-    radial-gradient(circle at 82% 78%, rgba(112, 173, 133, 0.15), transparent 28%);
-}
-
-:root[data-theme="green"] .cover {
-  background:
-    linear-gradient(135deg, rgba(161,203,172,0.16), transparent 38%),
-    linear-gradient(145deg, #285b45 0%, #0d3025 100%);
-}
-
-:root[data-theme="green"] .cover::before {
-  background: linear-gradient(135deg, rgba(117,169,131,0.3), rgba(5,31,23,0.38));
-}
-
-:root[data-theme="green"] .cover::after {
-  background: linear-gradient(160deg, #387052 0%, #194432 100%);
-}
-
-:root[data-theme="green"] .greeting-card {
-  background: linear-gradient(145deg, #102f25 0%, #0a251d 100%);
-}
-
-:root[data-theme="green"] .greeting-card::before {
-  background:
-    radial-gradient(circle at 62% 70%, rgba(115,178,132,0.18), transparent 24%),
-    linear-gradient(145deg, #1e513b 0%, #103426 100%);
-}
-
-:root[data-theme="green"] .language-switch a,
-:root[data-theme="green"] .theme-switch a {
-  background: rgba(8,37,28,0.78);
-}
-
 @media (max-width: 520px) {
-  .theme-switch {
-    left: 12px;
-    top: 16px;
-    gap: 4px;
-  }
-
-  .theme-switch a {
-    padding: 9px 10px;
-    font-size: 9px;
-  }
-
   .language-switch {
     right: 12px;
     top: 16px;
